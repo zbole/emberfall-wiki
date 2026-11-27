@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#203d54"><meta name="description" content="余烬秘院专属百科：查找法术、研究魔杖、认识禁区生物与材料，设计你自己的四层禁区和3D学院。">
+  <link rel="canonical" href="https://zbole.github.io/emberfall-wiki/">
+  <meta property="og:title" content="余烬秘院百科">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zbole.github.io/emberfall-wiki/">
+  <meta property="og:image" content="https://zbole.github.io/emberfall-wiki/assets/academy.jpg">
+  <title>余烬秘院百科</title>
+  <link rel="icon" href="assets/crest.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <aside class="sidebar" id="sidebar">
+    <a href="#home" class="brand"><img src="assets/crest.svg" width="46" height="56" alt="学院徽记"><span>余烬秘院<small>游戏百科与地图工坊</small></span></a>
+    <div class="shelf-label">藏书目录</div>
+    <nav aria-label="百科目录" id="nav"></nav>
+    <div class="sidebar-bottom"><span class="edition" id="edition"></span><p>资料来自本游戏的当前版本。<br>你的地图草稿保存在本机浏览器。</p><a href="#guide">新生入学指南</a></div>
+  </aside>
+  <div class="site-main">
+    <header class="topbar"><button class="menu-toggle" id="menu-toggle" aria-label="打开目录" aria-expanded="false">☰</button><span id="breadcrumb">学院藏书馆</span><form id="global-search" role="search"><label class="visually-hidden" for="search">搜索百科</label><span aria-hidden="true">⌕</span><input id="search" type="search" autocomplete="off" placeholder="搜索法术、魔杖或材料"><kbd>/</kbd></form></header>
+    <main id="content" tabindex="-1"></main>
+    <footer>余烬秘院 · Emberfall <span id="footer-version"></span><a href="#about">关于资料</a><a href="#workshop">地图工坊</a><a href="https://github.com/zbole/emberfall-wiki">GitHub</a></footer>
+  </div>
+  <dialog id="detail"><button class="close-detail" aria-label="关闭词条">×</button><article id="detail-content"></article></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="data.js"></script><script src="app.js"></script><script src="workshop.js"></script>
+</body>
+</html>
