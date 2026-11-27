@@ -1,7 +1,7 @@
 # 素材与资料来源
 
 百科资料来自余烬秘院游戏当前版本，法术图标由项目的绘制程序输出。
-学院封面是本项目生成的美术；学院截图来自本项目的Godot场景。
+林间营地美术由本项目生成；营地截图来自本项目的Godot场景。历史学院截图仅作为旧版本素材保留。
 
 截图中的角色使用Kay Lousberg的KayKit Adventurers Character Pack 1.0免费素材，许可为CC0。
 原作者：https://kaylousberg.itch.io/kaykit-adventurers
