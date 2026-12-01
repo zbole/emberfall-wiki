@@ -10,7 +10,7 @@
     const errors=[],integer=(v,a,b)=>Number.isSafeInteger(v)&&v>=a&&v<=b;
     if(!value||value.format!=='emberfall-dungeon'||value.version!==1)return ['请选择禁区拼接工坊导出的JSON地图。'];
     if(!integer(value.seed,0,2147483647)||!integer(value.spawn_col,0,4))errors.push('种子或出生列无效。');
-    if('geometry' in value&&!['classic','expedition'].includes(value.geometry))errors.push('未知的禁区地形版本。');
+    if('geometry' in value&&!['classic','expedition','wandering'].includes(value.geometry))errors.push('未知的禁区地形版本。');
     if(!Array.isArray(value.layers)||value.layers.length!==4)return [...errors,'需要四层禁区。'];
     value.layers.forEach((floor,i)=>{
       if(!floor||!integer(floor.exit_col,0,4)||!Array.isArray(floor.rooms)||floor.rooms.length!==10){errors.push(`第${i+1}层需要十个房间与一个有效出口。`);return;}
@@ -42,7 +42,7 @@
     $('#workshop-body').innerHTML=`<div class="guide-layout"><article class="guide-body"><h2 style="margin-top:0">在书架之间，暂时安身</h2><p>新生默认进入格兰芬多的地下书库。按 J 即可在游戏中翻开录取信。符文工作桌用于练习，Tab 背包用于选择出征杖和装配伙伴魔杖。</p><img class="room-screenshot" src="assets/shelter.png" alt="2D地下图书馆，放大的像素学徒与符文工作桌" loading="lazy"><ol><li><strong>读信与规划。</strong>按 J 打开日志，查看录取信、书库笔记与学院势力。</li><li><strong>准备法杖。</strong>走到符文工作桌按E，选择既定魔杖或自定义，进入练习试射。</li><li><strong>载入地图。</strong>按F6选择禁区拼接JSON；从右侧长廊走出书库，在你自己的布局里探索。</li></ol><div class="study-note"><div><h3>在这里准备守夜</h3><p>在书库按 Tab 打开「伙伴魔杖」，给同行伙伴装上撤离带回的法术。准备好后回应艾烬，一起去封印庭院迎战史莱姆王。</p></div></div><p><a href="#story">阅读主线与势力草案</a>。3D学院和布局编辑器已停用，旧布局文件保留，禁区拼接JSON仍可使用。</p></article><aside class="guide-aside"><h3>游戏内快捷键</h3><p><kbd>J</kbd> 打开日志</p><p><kbd>F6</kbd> 载入禁区地图</p><p><kbd>Esc</kbd> 营地暂停</p><p><kbd>F11</kbd> 切换全屏</p></aside></div>`;
   }
   function dungeon(){
-    $('#workshop-body').innerHTML=`<div class="map-toolbar"><label>地图名称<input id="map-name" maxlength="60" value="${escape(design.name)}"></label><label>细节种子<input id="map-seed" type="number" min="0" max="2147483647" value="${design.seed}"></label><label>地形<select id="map-geometry"><option value="expedition" ${design.geometry==='expedition'?'selected':''}>主题机关</option><option value="classic" ${design.geometry!=='expedition'?'selected':''}>经典房间</option></select></label><div class="map-actions"><button class="secondary" id="shuffle-map">随机排布</button><button class="secondary" id="import-map">导入JSON</button><button class="primary" id="export-map">导出地图</button></div></div><div class="book-tabs" id="layer-tabs" role="tablist">${D.themes.map((name,i)=>`<button role="tab" data-layer="${i}" aria-selected="${i===layer}" class="${i===layer?'active':''}">${escape(name)}</button>`).join('')}</div><div class="workshop-status" id="map-status" role="status"></div><div class="map-editor"><div><div class="map-canvas"><svg id="blueprint" viewBox="0 0 950 430" role="group" aria-label="当前层房间拼接图"></svg></div><div class="map-legend"><span>点击房间修改类型</span><span>点击实线或虚线切换通道</span><span>右键房间切换镜像</span></div></div><aside class="map-inspector" id="map-inspector"></aside></div><div class="study-note"><div><h3>怎么放进游戏？</h3><p>导出JSON文件，回到营地按<kbd>F6</kbd>选择它。走出右侧长廊后会使用这份布局。新手教程仍使用教学地图；自绘禁区用于单人和自由练习，双人模式使用默认随机地图。草稿会自动保存在此浏览器中。</p></div></div><input class="import-field" id="map-file" type="file" accept=".json,application/json">`;
+    $('#workshop-body').innerHTML=`<div class="map-toolbar"><label>地图名称<input id="map-name" maxlength="60" value="${escape(design.name)}"></label><label>细节种子<input id="map-seed" type="number" min="0" max="2147483647" value="${design.seed}"></label><label>地形<select id="map-geometry"><option value="wandering" ${design.geometry==='wandering'?'selected':''}>错层禁区</option><option value="expedition" ${design.geometry==='expedition'?'selected':''}>主题机关</option><option value="classic" ${!['wandering','expedition'].includes(design.geometry)?'selected':''}>经典房间</option></select></label><div class="map-actions"><button class="secondary" id="shuffle-map">随机排布</button><button class="secondary" id="import-map">导入JSON</button><button class="primary" id="export-map">导出地图</button></div></div><div class="book-tabs" id="layer-tabs" role="tablist">${D.themes.map((name,i)=>`<button role="tab" data-layer="${i}" aria-selected="${i===layer}" class="${i===layer?'active':''}">${escape(name)}</button>`).join('')}</div><div class="workshop-status" id="map-status" role="status"></div><div class="map-editor"><div><div class="map-canvas"><svg id="blueprint" viewBox="0 0 950 430" role="group" aria-label="当前层房间拼接图"></svg></div><div class="map-legend"><span>点击房间修改类型</span><span>点击实线或虚线切换通道</span><span>右键房间切换镜像</span></div></div><aside class="map-inspector" id="map-inspector"></aside></div><div class="study-note"><div><h3>怎么放进游戏？</h3><p>导出JSON文件，回到营地按<kbd>F6</kbd>选择它。走出右侧长廊后会使用这份布局。新手教程仍使用教学地图；自绘禁区用于单人和自由练习，双人模式使用默认随机地图。草稿会自动保存在此浏览器中。</p></div></div><input class="import-field" id="map-file" type="file" accept=".json,application/json">`;
     $('#map-name').oninput=e=>{design.name=e.target.value;saveDraft();updateStatus();};
     $('#map-geometry').onchange=e=>{design.geometry=e.target.value;changed();};
     $('#map-seed').onchange=e=>{design.seed=Number(e.target.value);lastShuffleSeed=null;saveDraft();updateStatus();};
@@ -119,12 +119,13 @@
     $('#export-map').disabled=errors.length>0;
   }
   function changed(){saveDraft();drawMap();inspector();updateStatus();}
-  function randomize(seed,geometry='expedition'){
+  function randomize(seed,geometry='wandering'){
     seed=Number.isSafeInteger(seed)&&seed>=0&&seed<=2147483647?seed:741209;
     let word=seed;const random=()=>{word=(word+0x6D2B79F5)|0;let n=Math.imul(word^(word>>>15),1|word);n^=n+Math.imul(n^(n>>>7),61|n);return ((n^(n>>>14))>>>0)/4294967296;};
     const data=copy(D.default_design);data.seed=seed;data.name=design.name||'我的四层禁区';
-    data.geometry=geometry==='classic'?'classic':'expedition';
+    data.geometry=['classic','expedition','wandering'].includes(geometry)?geometry:'wandering';
     const pick=options=>options[Math.floor(random()*options.length)];
+    if(data.geometry==='wandering')data.spawn_col=pick([0,1,2,3,4]);
     let entry=data.spawn_col;
     for(const floor of data.layers){
       const bag=[...D.room_types];
