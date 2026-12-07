@@ -26,8 +26,8 @@
       for(let c=0;c<queue.length;c++)for(const [a,b] of floor.edges){const next=a===queue[c]?b:b===queue[c]?a:-1;if(next>=0&&!seen.has(next)){seen.add(next);queue.push(next);}}
       if(seen.size!==10)errors.push(`第${i+1}层还有${10-seen.size}个房间不通，请连接虚线通道。`);
     });
-    for(const key of ['gate','shrine'])if(!value[key]||!integer(value[key].layer,0,3)||!integer(value[key].node,0,9))errors.push(`${key==='gate'?'撤离信标':'魔杖祭坛'}位置无效。`);
-    if(value.gate&&value.shrine&&value.gate.layer===value.shrine.layer&&value.gate.node===value.shrine.node)errors.push('撤离信标和魔杖祭坛需要放在不同房间。');
+    for(const key of ['gate','shrine'])if(!value[key]||!integer(value[key].layer,0,3)||!integer(value[key].node,0,9))errors.push(`${key==='gate'?'撤离信标':'遗迹石台'}位置无效。`);
+    if(value.gate&&value.shrine&&value.gate.layer===value.shrine.layer&&value.gate.node===value.shrine.node)errors.push('撤离信标和遗迹石台需要放在不同房间。');
     if(typeof value.name!=='string'||value.name.length>60)errors.push('地图名称请控制在60字以内。');
     return errors;
   }
@@ -95,7 +95,7 @@
       const [x,y]=pos(i),flags=[];
       if(i===(layer===0?design.spawn_col:design.layers[layer-1].exit_col))flags.push([layer===0?'出生':'入口','#527b73']);
       if(design.gate.layer===layer&&design.gate.node===i)flags.push(['信标','#456b94']);
-      if(design.shrine.layer===layer&&design.shrine.node===i)flags.push(['祭坛','#8a6b9b']);
+      if(design.shrine.layer===layer&&design.shrine.node===i)flags.push(['遗迹石台','#8a6b9b']);
       content+=`<g tabindex="0" role="button" aria-label="${roomNames[room.variant]} 房间${i+1}" class="room-node ${i===selected?'selected':''}" data-room="${i}" transform="translate(${x},${y})"><rect class="tile" x="-72" y="-66" width="144" height="130" rx="5"/><polygon points="${outlines[room.variant]}" transform="translate(0,-8) scale(${room.mirror?-0.65:0.65},.65)" fill="${['#a7c4b3','#c8b397','#b4a9c5','#a1b9ce'][layer]}" stroke="#587282" stroke-width="2"/><text x="0" y="40" text-anchor="middle" font-size="15" fill="#203d54">${roomNames[room.variant]}</text>${room.mirror?'<text x="58" y="-43" text-anchor="middle" font-size="11" fill="#647784">镜</text>':''}${flags.map(([label,color],f)=>`<rect x="${-65+f*44}" y="-62" width="41" height="20" fill="${color}" rx="2"/><text x="${-44+f*44}" y="-48" text-anchor="middle" font-size="12" fill="white">${label}</text>`).join('')}</g>`;
       if(i===5+floor.exit_col)content+=`<g transform="translate(${x},${y+88})"><path d="M-25 0h50" stroke="#b39252" stroke-width="3"/><text x="0" y="25" text-anchor="middle" font-size="14" fill="#7b6138">壁炉与层间出口</text></g>`;
     });
@@ -105,7 +105,7 @@
   }
   function inspector(){
     const room=design.layers[layer].rooms[selected];
-    $('#map-inspector').innerHTML=`<h3>房间${selected+1}</h3><label>房间结构<select id="room-kind">${D.room_types.map(t=>`<option value="${t}" ${room.variant===t?'selected':''}>${roomNames[t]}</option>`).join('')}</select></label><label class="check-label"><input id="room-mirror" type="checkbox" ${room.mirror?'checked':''}>水平镜像</label>${layer===0&&selected<5?'<button id="set-spawn" class="secondary">设为出生房</button>':''}${selected>=5?'<button id="set-exit" class="secondary">设为本层出口</button>':''}<button id="set-gate" class="secondary">放置撤离信标</button><button id="set-shrine" class="secondary">放置魔杖祭坛</button><p class="inspector-note">每层保留十个房间。出口设在下排房间，安全屋与壁炉会自动接在出口之后。</p>`;
+    $('#map-inspector').innerHTML=`<h3>房间${selected+1}</h3><label>房间结构<select id="room-kind">${D.room_types.map(t=>`<option value="${t}" ${room.variant===t?'selected':''}>${roomNames[t]}</option>`).join('')}</select></label><label class="check-label"><input id="room-mirror" type="checkbox" ${room.mirror?'checked':''}>水平镜像</label>${layer===0&&selected<5?'<button id="set-spawn" class="secondary">设为出生房</button>':''}${selected>=5?'<button id="set-exit" class="secondary">设为本层出口</button>':''}<button id="set-gate" class="secondary">放置撤离信标</button><button id="set-shrine" class="secondary">放置遗迹石台</button><p class="inspector-note">每层保留十个房间。出口设在下排房间，安全屋与壁炉会自动接在出口之后。</p>`;
     $('#room-kind').onchange=e=>{room.variant=e.target.value;changed();};$('#room-mirror').onchange=e=>{room.mirror=e.target.checked;changed();};
     if($('#set-spawn'))$('#set-spawn').onclick=()=>{design.spawn_col=selected;changed();};
     if($('#set-exit'))$('#set-exit').onclick=()=>{design.layers[layer].exit_col=selected-5;changed();};
